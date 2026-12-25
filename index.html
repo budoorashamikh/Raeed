@@ -281,39 +281,40 @@
   <script>
     const NASKH_STACK = "'KFGQPC Uthman Taha Naskh', 'Amiri', 'Traditional Arabic', serif";
     const AUDIO_DIR = './audio';
+    const AUDIO_EXTS = ['mp3', 'm4a', 'wav', 'ogg'];
 
     const STAGES = [
       {
         title: 'المرحلة ١: تصحيح الخطأ',
         mode: 'fix',
         items: [
-          { parts: ['تَـ', 'مَـ', 'رْ'], targetIndex: 0, wrongDisplay: 'تَـ', answer: 'قَـ', options: ['قَـ', 'تَـ', 'ة'], full: 'قَمَر', tts: 'قَمَرْ', audioKey: 'qaf-qamar' },
-          { parts: ['مَـ', 'تْـ', 'صَفْ'], targetIndex: 1, wrongDisplay: 'تْـ', answer: 'قْـ', options: ['قْـ', 'تْـ', 'ة'], full: 'مَقْصَف', tts: 'مَقْصَفْ', audioKey: 'qaf-maqsaf' },
-          { parts: ['طَـ', 'بَـ', 'قْ'], targetIndex: 2, wrongDisplay: 'قْ', answer: 'قْ', options: ['قْ', 'ة', 'تْ'], full: 'طَبَق', tts: 'طَبَقْ', audioKey: 'qaf-tabaq' },
-          { parts: ['أُسْـ', 'رَ', 'قْ'], targetIndex: 2, wrongDisplay: 'قْ', answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'أُسْرَة', tts: 'أُسْرَهْ', audioKey: 'ta-usrah' },
-          { parts: ['حَـ', 'دِيـ', 'قَـ', 'قْ'], targetIndex: 3, wrongDisplay: 'قْ', answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'حَدِيقَة', tts: 'حَدِيقَهْ', audioKey: 'ta-hadiqah' },
-          { parts: ['بَـ', 'يْـ', 'قْ'], targetIndex: 2, wrongDisplay: 'قْ', answer: 'تْ', options: ['تْ', 'ة', 'قْ'], full: 'بَيْت', tts: 'بَيْتْ', audioKey: 'ta-bayt' }
+          { parts: ['تَـ', 'مَـ', 'رْ'], targetIndex: 0, wrongDisplay: 'تَـ', answer: 'قَـ', options: ['قَـ', 'تَـ', 'ة'], full: 'قَمَر', audioKey: 'qaf-qamar' },
+          { parts: ['مَـ', 'تْـ', 'صَفْ'], targetIndex: 1, wrongDisplay: 'تْـ', answer: 'قْـ', options: ['قْـ', 'تْـ', 'ة'], full: 'مَقْصَف', audioKey: 'qaf-maqsaf' },
+          { parts: ['طَـ', 'بَـ', 'قْ'], targetIndex: 2, wrongDisplay: 'قْ', answer: 'قْ', options: ['قْ', 'ة', 'تْ'], full: 'طَبَق', audioKey: 'qaf-tabaq' },
+          { parts: ['أُسْـ', 'رَ', 'قْ'], targetIndex: 2, wrongDisplay: 'قْ', answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'أُسْرَة', audioKey: 'ta-usrah' },
+          { parts: ['حَـ', 'دِيـ', 'قَـ', 'قْ'], targetIndex: 3, wrongDisplay: 'قْ', answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'حَدِيقَة', audioKey: 'ta-hadiqah' },
+          { parts: ['بَـ', 'يْـ', 'قْ'], targetIndex: 2, wrongDisplay: 'قْ', answer: 'تْ', options: ['تْ', 'ة', 'قْ'], full: 'بَيْت', audioKey: 'ta-bayt' }
         ]
       },
       {
         title: 'المرحلة ٢: إكمال وكتابة',
         mode: 'complete',
         items: [
-          { parts: ['ـُ', 'فْـ', 'لْ'], targetIndex: 0, answer: 'قُـ', options: ['قُـ', 'ة', 'تُـ'], full: 'قُفْل', tts: 'قُفْلْ', audioKey: 'qaf-qufl' },
-          { parts: ['مِـ', 'ـَ', 'صّْ'], targetIndex: 1, answer: 'قَـ', options: ['قَـ', 'تَـ', 'ة'], full: 'مِقَصّ', tts: 'مِقَصْ', audioKey: 'qaf-miqass' },
-          { parts: ['فَـ', 'رِيـ', 'ـْ'], targetIndex: 2, answer: 'قْ', options: ['قْ', 'ة', 'تْ'], full: 'فَرِيق', tts: 'فَرِيقْ', audioKey: 'qaf-fariq' },
-          { parts: ['مَـ', 'دْرَ', 'سَـ', 'ـْ'], targetIndex: 3, answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'مَدْرَسَة', tts: 'مَدْرَسَهْ', audioKey: 'ta-madrasah' },
-          { parts: ['زَهْـ', 'رَ', 'ـْ'], targetIndex: 2, answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'زَهْرَة', tts: 'زَهْرَهْ', audioKey: 'ta-zahrah' }
+          { parts: ['ـُ', 'فْـ', 'لْ'], targetIndex: 0, answer: 'قُـ', options: ['قُـ', 'ة', 'تُـ'], full: 'قُفْل', audioKey: 'qaf-qufl' },
+          { parts: ['مِـ', 'ـَ', 'صّْ'], targetIndex: 1, answer: 'قَـ', options: ['قَـ', 'تَـ', 'ة'], full: 'مِقَصّ', audioKey: 'qaf-miqass' },
+          { parts: ['فَـ', 'رِيـ', 'ـْ'], targetIndex: 2, answer: 'قْ', options: ['قْ', 'ة', 'تْ'], full: 'فَرِيق', audioKey: 'qaf-fariq' },
+          { parts: ['مَـ', 'دْرَ', 'سَـ', 'ـْ'], targetIndex: 3, answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'مَدْرَسَة', audioKey: 'ta-madrasah' },
+          { parts: ['زَهْـ', 'رَ', 'ـْ'], targetIndex: 2, answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'زَهْرَة', audioKey: 'ta-zahrah' }
         ]
       },
       {
         title: 'المرحلة ٣: تمييز الحرف',
         mode: 'identify',
         items: [
-          { parts: ['قَـ', 'رِيـ', 'بْ'], targetIndex: 0, answer: 'قَـ', options: ['قَـ', 'ة', 'تَـ'], full: 'قَرِيب', tts: 'قَرِيبْ', audioKey: 'qaf-qarib' },
-          { parts: ['الْـ', 'قَـ', 'مَـ', 'رْ'], targetIndex: 1, answer: 'قَـ', options: ['قَـ', 'ة', 'تَـ'], full: 'الْقَمَر', tts: 'الْقَمَرْ', audioKey: 'qaf-alqamar' },
-          { parts: ['طَـ', 'رِيـ', 'قْ'], targetIndex: 2, answer: 'قْ', options: ['قْ', 'ة', 'تْ'], full: 'طَرِيق', tts: 'طَرِيقْ', audioKey: 'qaf-tariq' },
-          { parts: ['مُـ', 'سَا', 'عَـ', 'دَةْ'], targetIndex: 3, answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'مُسَاعَدَة', tts: 'مُسَاعَدَهْ', audioKey: 'ta-musaadah' }
+          { parts: ['قَـ', 'رِيـ', 'بْ'], targetIndex: 0, answer: 'قَـ', options: ['قَـ', 'ة', 'تَـ'], full: 'قَرِيب', audioKey: 'qaf-qarib' },
+          { parts: ['الْـ', 'قَـ', 'مَـ', 'رْ'], targetIndex: 1, answer: 'قَـ', options: ['قَـ', 'ة', 'تَـ'], full: 'الْقَمَر', audioKey: 'qaf-alqamar' },
+          { parts: ['طَـ', 'رِيـ', 'قْ'], targetIndex: 2, answer: 'قْ', options: ['قْ', 'ة', 'تْ'], full: 'طَرِيق', audioKey: 'qaf-tariq' },
+          { parts: ['مُـ', 'سَا', 'عَـ', 'دَةْ'], targetIndex: 3, answer: 'ة', options: ['ة', 'قْ', 'تْ'], full: 'مُسَاعَدَة', audioKey: 'ta-musaadah' }
         ]
       }
     ];
@@ -352,29 +353,23 @@
       } catch (_) {}
     }
 
-    function speakFallback(text) {
-      if (!('speechSynthesis' in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ar-SA';
-      utter.rate = 0.85;
-      window.speechSynthesis.speak(utter);
-    }
-
     function playItemAudio(item) {
       if (!state.soundOn) return;
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
       }
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
-      const candidates = [`${AUDIO_DIR}/${item.audioKey}.mp3`, `${AUDIO_DIR}/${item.audioKey}.m4a`];
+      const candidates = AUDIO_EXTS.map(ext => `${AUDIO_DIR}/${item.audioKey}.${ext}`);
       let idx = 0;
 
       const tryNext = () => {
         if (idx >= candidates.length) {
-          speakFallback(item.tts);
+          state.feedback = {
+            type: 'err',
+            text: `تعذر العثور على ملف الصوت (${AUDIO_DIR}/${item.audioKey}.mp3) في المستودع.`
+          };
+          render();
           return;
         }
         const src = candidates[idx++];
