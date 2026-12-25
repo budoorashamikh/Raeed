@@ -280,8 +280,6 @@
 
   <script>
     const NASKH_STACK = "'KFGQPC Uthman Taha Naskh', 'Amiri', 'Traditional Arabic', serif";
-    const AUDIO_DIR = './audio';
-    const AUDIO_EXTS = ['mp3', 'm4a', 'wav', 'ogg'];
 
     const STAGES = [
       {
@@ -353,6 +351,19 @@
       } catch (_) {}
     }
 
+    function getAudioCandidates(audioKey) {
+      return [
+        `./${audioKey}.mp3.m4a`,
+        `./${audioKey}.m4a`,
+        `./${audioKey}.mp3`,
+        `./audio/${audioKey}.mp3.m4a`,
+        `./audio/${audioKey}.m4a`,
+        `./audio/${audioKey}.mp3`,
+        `./${audioKey}.wav`,
+        `./${audioKey}.ogg`
+      ];
+    }
+
     function playItemAudio(item) {
       if (!state.soundOn) return;
       if (currentAudio) {
@@ -360,14 +371,14 @@
         currentAudio.currentTime = 0;
       }
 
-      const candidates = AUDIO_EXTS.map(ext => `${AUDIO_DIR}/${item.audioKey}.${ext}`);
+      const candidates = getAudioCandidates(item.audioKey);
       let idx = 0;
 
       const tryNext = () => {
         if (idx >= candidates.length) {
           state.feedback = {
             type: 'err',
-            text: `تعذر العثور على ملف الصوت (${AUDIO_DIR}/${item.audioKey}.mp3) في المستودع.`
+            text: `تعذر تشغيل ملف الصوت (${item.audioKey}.mp3.m4a).`
           };
           render();
           return;
